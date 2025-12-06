@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن سكتنا | Sikktna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f39c12;
+            --secondary: #2c3e50;
+            --text-main: #2d3436;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Tajawal', sans-serif; color: var(--text-main); background-color: var(--bg-light); line-height: 1.8; }
+        
+        /* Header */
+        header { background: var(--white); padding: 20px 5%; box-shadow: 0 2px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .back-btn { color: var(--secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .back-btn:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 60px 20px; background: var(--white); border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; margin-bottom: 40px; }
+        .hero h1 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 15px; }
+        .hero p { color: #636e72; max-width: 700px; margin: 0 auto; font-size: 1.1rem; }
+
+        /* Steps Section (Based on Image) */
+        .steps-section { padding: 40px 5%; max-width: 1000px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 1.8rem; color: var(--secondary); margin-bottom: 40px; font-weight: 800; }
+        
+        .steps-container { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; position: relative; }
+        /* Dashed Line for Desktop */
+        .steps-container::before {
+            content: ''; position: absolute; top: 35px; right: 15%; width: 70%; height: 2px;
+            background-image: linear-gradient(to left, #ccc 50%, transparent 50%);
+            background-size: 20px 100%; z-index: 0;
+        }
+
+        .step-item { flex: 1; min-width: 220px; text-align: center; position: relative; z-index: 1; }
+        .step-circle {
+            width: 70px; height: 70px; background: var(--secondary); color: #fff;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 28px; font-weight: 800; margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(44, 62, 80, 0.2); transition: 0.3s;
+        }
+        .step-item:hover .step-circle { background: var(--primary); transform: scale(1.1); }
+        .step-item h3 { margin-bottom: 10px; font-size: 1.2rem; color: var(--secondary); }
+        .step-item p { font-size: 0.95rem; color: #7f8c8d; }
+
+        /* Features/Values */
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+        .value-card { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); transition: 0.3s; border-right: 4px solid var(--primary); }
+        .value-card:hover { transform: translateY(-5px); }
+        .value-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .value-card h3 { margin-bottom: 15px; color: var(--secondary); }
+
+        /* Footer */
+        .footer-cta { text-align: center; padding: 60px 20px; background: var(--secondary); color: #fff; border-radius: 20px 20px 0 0; margin-top: 60px; }
+        .btn-download { background: var(--primary); color: #fff; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
+
+        @media (max-width: 768px) {
+            .steps-container { flex-direction: column; align-items: center; }
+            .steps-container::before { width: 2px; height: 80%; top: 0; right: 50%; background-size: 100% 20px; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-route" style="color:var(--primary)"></i> سكتنا
+        </a>
+    </header>
+
+    <section class="hero">
+        <h1>مع بعض.. أوفر وأسهل</h1>
+        <p>تطبيق اجتماعي للمشاركة في المشاوير.. مش بس وسيلة مواصلات. هدفنا تقليل الزحمة وتوفير نفقات السفر اليومية من خلال ربط أصحاب السيارات بالركاب.</p>
+    </section>
+
+    <section class="steps-section">
+        <h2 class="section-title">تجربة مستخدم سهلة وسريعة</h2>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-circle">1</div>
+                <h3>حمل التطبيق</h3>
+                <p>سجل حسابك برقم موبايلك في دقيقة.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-circle">2</div>
+                <h3>اختار وجهتك</h3>
+                <p>حدد رايح فين وشوف السائقين.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-circle">3</div>
+                <h3>احجز وانطلق</h3>
+                <p>أكد الحجز واستمتع بالرحلة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-grid">
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-users"></i></div>
+            <h3>دعم المجتمع</h3>
+            <p>سكتنا مبني على فكرة المشاركة. سواء كنت صاحب سيارة عايز تغطي مصاريفك، أو راكب عايز توفر، إحنا بنوصلكم ببعض بأمان.</p>
+        </div>
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>أمان وموثوقية</h3>
+            <p>التوثيق ضروري لزيادة الأمان والثقة. لن يتمكن أحد من استخدام التطبيق إلا بعد توثيق الهوية (الرقم القومي).</p>
+        </div>
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h3>بيئة أفضل</h3>
+            <p>مشاركة الطريق بتقلل عدد العربيات في الشارع، وده بيقلل الزحمة والانبعاثات الضارة.</p>
+        </div>
+    </section>
+
+    <div class="footer-cta">
+        <h2>جاهز تبدأ مشوارك؟</h2>
+        <p style="color:#bdc3c7; margin-top:10px;">انضم لآلاف المستخدمين في مصر</p>
+        <a href="index.html#download" class="btn-download">حمل التطبيق الآن</a>
+    </div>
+
+</body>
+</html>

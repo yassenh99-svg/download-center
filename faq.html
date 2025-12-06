@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسئلة الشائعة | سكتنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f39c12;
+            --secondary: #2c3e50;
+            --text-main: #2d3436;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        body { font-family: 'Tajawal', sans-serif; color: var(--text-main); background-color: var(--bg-light); line-height: 1.6; }
+        
+        /* Header */
+        header { background: var(--white); padding: 20px 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .back-btn { color: var(--secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+
+        .container { max-width: 800px; margin: 50px auto; padding: 0 20px; }
+        .page-title { text-align: center; margin-bottom: 40px; color: var(--secondary); font-size: 2.2rem; font-weight: 800; }
+        
+        /* FAQ Styles */
+        .faq-box { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 15px; transition: 0.3s; }
+        .faq-box:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        
+        .faq-question {
+            padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 700; color: var(--secondary); font-size: 1.05rem; user-select: none;
+        }
+        .faq-question i { color: var(--primary); transition: transform 0.3s; }
+        
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
+            background: #fafafa; color: #555; padding: 0 20px; font-size: 0.95rem;
+            border-top: 1px solid transparent;
+        }
+        
+        .faq-box.active .faq-question { color: var(--primary); }
+        .faq-box.active .faq-question i { transform: rotate(180deg); }
+        .faq-box.active .faq-answer { max-height: 300px; padding: 20px; border-top-color: #eee; }
+
+        .contact-support { text-align: center; margin-top: 50px; padding: 30px; background: #eef2f3; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> الأسئلة الشائعة
+        </a>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">كيف يمكننا مساعدتك؟</h1>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هو تطبيق سكتنا؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هو تطبيق اجتماعي لمشاركة الرحلات يهدف إلى ربط الركاب بالسائقين الذين لديهم مقاعد فارغة، أو مشاركة تكلفة سيارات الأجرة (مثل أوبر وكريم) لتوفير النفقات وتخفيف الازدحام.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما الفرق بين "وضع الراكب" و "وضع السائق"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">وضع الراكب يسمح لك بالبحث عن الرحلات وحجزها. أما وضع السائق فيسمح لك بإضافة رحلاتك الخاصة ورؤية طلبات الركاب على الخريطة.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هي أنواع الرحلات المختلفة؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">1. رحلة مالك السيارة: سائق يشارك مقاعد سيارته الخاصة.<br>2. رحلة مستأجر التاكسي: شخص حجز تاكسي ويريد مشاركة التكلفة.<br>3. طلب رحلة: راكب يطلب مسار محدد وينتظر عروض السائقين.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما الفرق بين الرحلات الداخلية والخارجية؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">الرحلات الداخلية تكون داخل نفس المحافظة (Local)، والرحلات الخارجية تكون بين المحافظات (Intercity).</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">لماذا يجب عليّ توثيق حسابي؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">التوثيق ضروري لزيادة الأمان والثقة. لن تتمكن من إضافة رحلة كسائق أو حجز رحلة كراكب إلا بعد توثيق هويتك (البطاقة الشخصية) بنجاح.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هي سياسة الحظر (Ban)؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">يتم تطبيق حظر لمدة 3 أيام تلقائياً عند إلغاء رحلة مؤكدة (كسائق) أو حجز مؤكد (كراكب) بعد انتهاء فترة السماح (10 دقائق) لضمان جدية المستخدمين.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">كيف تعمل "مشاركة الموقع المباشر"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">يمكن لأي مشارك في رحلة نشطة إنشاء رابط تتبع مؤقت ومشاركته مع الأصدقاء أو العائلة خارج التطبيق لمتابعة مسار الرحلة للأمان.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هو نظام "رحلات مستأجر التاكسي"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">تسمح للمستخدم الذي حجز رحلة عبر تطبيق تاكسي بمشاركة التكلفة. يتم تقسيم سعر الإيصال النهائي تلقائياً على جميع المشاركين عند انتهاء الرحلة.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هو نظام "الطاقة"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هو نظام استهلاكي للحجز. كل عملية حجز تستهلك قدراً من الطاقة (وليس مالاً). يمكنك الحصول عليها بالشراء أو مشاهدة الإعلانات.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هو "دعم المجتمع" وما مميزاته؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هو اشتراك اختياري يمنحك مميزات مثل: حجز رحلات داخلية بدون استهلاك طاقة، ظهور رحلاتك على الخريطة الرئيسية، ونشر الرحلات كمجهول.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">كيف أجد رحلة؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">حدد نقطة الانطلاق والوصول والوقت من الشاشة الرئيسية. ستظهر لك الرحلات المطابقة، بما في ذلك الرحلات التي تمر بمسارك (Partial Matches).</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">هل يمكنني الحجز لصديق؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">نعم، عند الحجز يمكنك اختيار أكثر من مقعد واختيار أصدقاء من قائمتك للحجز نيابة عنهم، وسيتم إضافتكم جميعاً للمحادثة.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هي "الرحلات التي تمر بمسارك"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هي رحلات لا تبدأ وتنتهي عند نقاطك بالضبط ولكنها تمر عبر طريقك. التطبيق يساعدك في العثور عليها وحجزها باختيار نقاط الركوب والنزول على مسار السائق.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هو "السعر العادل"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هو سعر مقترح يحسبه التطبيق بناءً على المسافة. الالتزام به يمنح السائق شارة "السعر العادل" ويزيد من ثقة الركاب.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">كيف أحصل على طاقة مجانية؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">يمكنك الحصول على طاقة بمشاهدة إعلان قصير (متاح كل 8 ساعات) أو من خلال دعوة الأصدقاء للتطبيق.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">لماذا لا تظهر رحلاتي (كسائق) على الخريطة الرئيسية؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">الظهور على الخريطة الرئيسية مخصص لـ "داعمي المجتمع" فقط لضمان الجدية. لكن رحلاتك تظهر دائماً في نتائج البحث العادية.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما معنى نشر رحلة "كمجهول" (Anonymous)؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">ميزة لداعمي المجتمع تخفي اسمك وصورتك عن الركاب قبل الحجز (تظهر فقط الجنس والتوثيق) لحماية الخصوصية. تظهر البيانات بعد تأكيد الحجز.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هي "الرحلات اليومية المجدولة"؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">إذا كان لديك مشوار متكرر (مثل العمل)، يمكنك إضافته كرحلة مجدولة وسيقوم التطبيق بإنشائها تلقائياً لمدة 7 أيام قادمة.</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">كيف أبلغ عن مستخدم مسيء؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">يمكنك الإبلاغ من الملف الشخصي للمستخدم أو من داخل المحادثة باختيار "الإبلاغ عن مشكلة".</div>
+        </div>
+
+        <div class="faq-box">
+            <div class="faq-question">ما هي الشارات (Badges)؟ <i class="fa-solid fa-chevron-down"></i></div>
+            <div class="faq-answer">هي أوسمة تظهر في ملفك بناءً على سلوكك، مثل: الالتزام بالمواعيد، سرعة الرد، ومعدل الإلغاء المنخفض.</div>
+        </div>
+
+    </div>
+
+    <div class="contact-support">
+        <h3>لم تجد إجابتك؟</h3>
+        <p style="color:#666; margin-bottom:15px;">فريق الدعم متاح لمساعدتك في أي وقت</p>
+        <a href="#" style="color:var(--primary); font-weight:bold;">تواصل معنا</a>
+    </div>
+
+    <script>
+        // Simple Accordion Logic
+        const boxes = document.querySelectorAll('.faq-box');
+        
+        boxes.forEach(box => {
+            box.querySelector('.faq-question').addEventListener('click', () => {
+                // Close others (optional)
+                // boxes.forEach(b => { if(b !== box) b.classList.remove('active'); });
+                
+                box.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

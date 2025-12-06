@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sikktna | سكتنا - مشوارك أمان وتوفير</title>
+    <meta name="description" content="سكتنا هو تطبيق النقل التشاركي الأذكى في مصر. شارك مشوارك، وفر فلوسك، واستمتع برحلة آمنة وموثقة ببطاقة الرقم القومي.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- نفس الستايل القديم بالكامل --- */
+        :root {
+            --primary: #f39c12;       /* برتقالي */
+            --primary-dark: #d35400;
+            --secondary: #1e272e;     /* أزرق ليلي غامق للاحترافية */
+            --accent: #27ae60;        /* أخضر للنجاح */
+            --text-color: #2d3436;
+            --bg-light: #f4f6f8;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        body { font-family: 'Tajawal', sans-serif; color: var(--text-color); background-color: var(--white); overflow-x: hidden; line-height: 1.6; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- UI Elements --- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px 30px; border-radius: 50px; font-weight: bold; transition: all 0.3s ease;
+            cursor: pointer; border: none; font-size: 16px;
+        }
+        .btn-primary { background: var(--gradient); color: var(--secondary); box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(243, 156, 18, 0.6); }
+        
+        .btn-dark { background: var(--secondary); color: var(--white); box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3); }
+        .btn-dark:hover { background: #34495e; transform: translateY(-3px); }
+
+        .section-padding { padding: 80px 5%; }
+        .section-header { text-align: center; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .section-header h2 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 15px; font-weight: 800; position: relative; display: inline-block; }
+        .section-header h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--primary); margin: 10px auto 0; border-radius: 2px; }
+        .section-header p { color: #636e72; font-size: 1.1rem; }
+
+        /* --- Header --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 26px; font-weight: 900; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--primary); }
+        .logo img { height: 40px; margin-left: 10px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 60px 5% 100px; background: var(--white);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -20%; width: 70%; height: 200%;
+            background: #fff8e1; border-radius: 40%; transform: rotate(-10deg); z-index: 0;
+        }
+        .hero-content { flex: 1; z-index: 1; padding-left: 20px; }
+        .hero-tag { 
+            background: #ffeaa7; color: var(--primary-dark); padding: 5px 15px; 
+            border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 15px;
+        }
+        .hero-content h1 { font-size: 3.8rem; line-height: 1.2; margin-bottom: 20px; color: var(--secondary); font-weight: 800; }
+        .hero-content h1 span { color: var(--primary); position: relative; }
+        .hero-content p { font-size: 1.25rem; color: #636e72; margin-bottom: 35px; max-width: 500px; }
+        
+        .store-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+        
+        .hero-image { flex: 1; z-index: 1; display: flex; justify-content: center; position: relative; }
+        /* Phone Mockup CSS */
+        .phone-mockup {
+            width: 300px; height: 600px; background: #000; border-radius: 40px; border: 8px solid #333;
+            position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.2); overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+        .phone-notch {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 25px; background: #333; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 2;
+        }
+        .phone-mockup img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+
+        /* --- Stats Counter --- */
+        .stats-strip {
+            background: var(--secondary); color: white; padding: 40px 5%;
+            display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px;
+            margin-top: -50px; position: relative; z-index: 2; border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); margin-left: 5%; margin-right: 5%;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+        .stat-desc { font-size: 1rem; opacity: 0.8; }
+
+        /* --- Features --- */
+        .features { background: #fff; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-card {
+            padding: 35px; border-radius: 20px; background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f0f0f0;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: var(--primary); }
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 0; height: 4px;
+            background: var(--primary); transition: 0.3s;
+        }
+        .feature-card:hover::before { width: 100%; }
+        
+        .icon-wrapper {
+            width: 70px; height: 70px; background: rgba(243, 156, 18, 0.1); color: var(--primary);
+            border-radius: 18px; display: flex; align-items: center; justify-content: center;
+            font-size: 28px; margin-bottom: 25px; transition: 0.3s;
+        }
+        .feature-card:hover .icon-wrapper { background: var(--primary); color: #fff; transform: rotateY(180deg); }
+        .feature-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--secondary); }
+
+        /* --- How it Works --- */
+        .how-it-works { background: var(--bg-light); }
+        .steps-container { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; }
+        .step-item { flex: 1; min-width: 200px; text-align: center; position: relative; }
+        .step-num {
+            width: 50px; height: 50px; background: var(--secondary); color: #fff;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: bold; margin: 0 auto 20px; position: relative; z-index: 2;
+            box-shadow: 0 0 0 8px rgba(30, 39, 46, 0.1);
+        }
+        .step-item h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        
+        /* === هذا هو كود الخط المتقطع الذي تريده === */
+        .step-item:not(:last-child)::after {
+            content: ''; position: absolute; top: 25px; right: 50%; width: 100%; height: 2px;
+            background: #cbd5e0; z-index: 1;
+            /* يمكن إضافة خاصية dashed لو كنت تريده متقطعاً بشكل صريح، لكن الكود الأصلي كان solid */
+        }
+        /* ======================================= */
+
+        /* --- Testimonials --- */
+        .testimonials { background: #fff; }
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testi-card {
+            background: #fff; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;
+        }
+        .stars { color: #f1c40f; margin-bottom: 15px; }
+        .testi-text { font-size: 1rem; color: #555; font-style: italic; margin-bottom: 20px; }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        
+        .user-icon-box {
+            width: 50px; height: 50px; border-radius: 50%; 
+            background: #e9ecef; color: #adb5bd;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+
+        .user-details h4 { font-size: 1rem; color: var(--secondary); margin-bottom: 2px; }
+        .user-details span { font-size: 0.85rem; color: #888; }
+
+        /* --- App Showcase --- */
+        .app-showcase { background: var(--secondary); color: #fff; text-align: center; overflow: hidden; }
+        .app-showcase h2 { color: #fff; }
+        .app-showcase p { color: #b2bec3; }
+        .mockup-scroll {
+            display: flex; justify-content: center; gap: 30px; padding-top: 40px;
+            overflow-x: auto; padding-bottom: 30px;
+        }
+        .mockup-item {
+            width: 220px; border-radius: 20px; overflow: hidden;
+            border: 4px solid #444; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: 0.3s; flex-shrink: 0;
+            background: #000;
+        }
+        .mockup-item:hover { transform: translateY(-15px) scale(1.05); border-color: var(--primary); }
+        .mockup-item img { display: block; height: auto; }
+
+        /* --- Footer --- */
+        footer { background: #111; color: #fff; padding: 60px 5% 20px; }
+        .footer-content {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;
+        }
+        .footer-col h3 { font-size: 1.2rem; color: #fff; margin-bottom: 20px; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col a { color: #b2bec3; transition: 0.3s; }
+        .footer-col a:hover { color: var(--primary); padding-right: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-btn {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            transition: 0.3s; color: #fff;
+        }
+        .social-btn:hover { background: var(--primary); transform: rotate(360deg); }
+        .copyright { text-align: center; border-top: 1px solid #333; padding-top: 20px; color: #777; font-size: 0.9rem; }
+
+        /* --- SCRATCH CARD WIDGET --- */
+        .scratch-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 39, 46, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 9999; display: none;
+            justify-content: center; align-items: center; opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .scratch-overlay.visible { opacity: 1; }
+
+        .scratch-container {
+            background: #fff; width: 95%; max-width: 500px;
+            border-radius: 30px; padding: 40px; text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5); position: relative;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSIjZjhmOWZhIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIyIi8+PC9zdmc+');
+            animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes bounceIn { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+        
+        .close-widget {
+            position: absolute; top: 15px; left: 15px; font-size: 24px;
+            color: #999; cursor: pointer; transition: 0.2s;
+        }
+        .close-widget:hover { color: #333; }
+
+        .widget-header h3 { font-size: 24px; color: var(--secondary); margin-bottom: 5px; }
+        .widget-header p { color: #666; margin-bottom: 25px; }
+
+        .cards-row { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        
+        .card-item {
+            width: 100px; height: 140px; position: relative; cursor: pointer;
+            border-radius: 15px; overflow: hidden; transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .card-item:hover { transform: translateY(-5px); }
+        
+        .card-cover {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #b2bec3, #dfe6e9);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2; transition: opacity 0.5s ease;
+            border: 2px solid #fff;
+        }
+        .card-cover i { font-size: 32px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-bottom: 5px; }
+        .card-cover span { font-size: 11px; color: #fff; font-weight: 800; text-transform: uppercase; }
+
+        .card-content {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            border: 2px solid var(--accent); border-radius: 15px;
+        }
+        .card-item.winner .card-content { background: #e8f5e9; }
+        .card-item.loser .card-content { background: #fff0f0; border-color: #e17055; filter: grayscale(100%); opacity: 0.5; }
+        .card-item.revealed .card-cover { opacity: 0; pointer-events: none; }
+
+        #prize-result { display: none; animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .promo-display {
+            background: #fff; border: 2px dashed var(--primary); border-radius: 10px;
+            padding: 15px; margin: 15px 0; display: flex; justify-content: space-between; align-items: center;
+        }
+        .promo-code { font-family: 'Courier New', monospace; font-size: 20px; font-weight: 900; color: var(--secondary); letter-spacing: 2px; }
+        
+        /* إضافة ستايلات خاصة بويدجت الآيفون الجديد */
+        .ios-action-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* يوزع المسافة بينهم */
+            background: #f0f2f5;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            gap: 10px;
+        }
+
+        .ios-link-text {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-open-link {
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            white-space: nowrap; /* يمنع نزول النص لسطر جديد */
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-open-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+            color: #fff; /* ضمان بقاء اللون أبيض */
+        }
+        .ios-instruction-img {
+            width: 100%;
+            /* تم إزالة height: 180px; للسماح للصورة بتحديد الارتفاع */
+            background: #eee;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        .ios-instruction-img img {
+            width: 100%;
+            height: auto; /* يجعل الارتفاع يتناسب تلقائياً مع العرض */
+            object-fit: contain; /* يضمن ظهور الصورة كاملة داخل الحاوية */
+            display: block; /* لإزالة أي مسافات سفلية زائدة */
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
+            .hero::before { width: 150%; height: 60%; top: -10%; left: -25%; transform: rotate(0deg); }
+            .hero-content { padding: 0; margin-top: 40px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .store-btns { justify-content: center; }
+            .stats-strip { margin-top: 30px; }
+            .step-item::after { display: none; }
+            .phone-mockup { width: 260px; height: 520px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="assets/images/logo.jpg" alt="Sikktna Logo" onerror="this.style.display='none'">
+            <div style="display:inline-flex; align-items:center; gap:5px;">
+                <i class="fa-solid fa-route" style="color:var(--primary)"></i> سكتنا <span>Sikktna</span>
+            </div>
+        </div>
+        <button onclick="downloadAndroid()" class="btn btn-primary btn-sm">حمل التطبيق مجاناً</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-left">
+            <span class="hero-tag">🚀 التطبيق الأذكى في مصر</span>
+            <h1>مشوارك أمان.. <br> <span>وجيبك في التمام</span></h1>
+            <p>سواء كنت راكب عايز توفر، أو صاحب عربية عايز تزود دخلك. "سكتنا" هو تطبيق النقل التشاركي الوحيد اللي بيضمنلك الأمان بتوثيق الرقم القومي.</p>
+            
+            <div class="store-btns">
+                <button onclick="downloadAndroid()" class="btn btn-primary">
+                    <i class="fab fa-google-play"></i> Google Play
+                </button>
+                <button onclick="openIosWidget()" class="btn btn-dark">
+                    <i class="fab fa-apple"></i> App Store
+                </button>
+            </div>
+            <div style="margin-top: 20px; color: #888; font-size: 0.9rem;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i> 100% مستخدمين موثقين
+            </div>
+        </div>
+
+        <div class="hero-image" data-aos="zoom-in" data-aos-delay="200">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <img src="assets/images/hero-app.jpg" alt="Sikktna Main Screen" onerror="this.src='https://via.placeholder.com/300x600/f39c12/fff?text=App+Main+Screen'">
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-strip" data-aos="fade-up">
+        <div class="stat-item">
+            <div class="stat-num">+5,000</div>
+            <div class="stat-desc">تحميل للتطبيق</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">+1,200</div>
+            <div class="stat-desc">مستخدم موثق</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">4.8/5</div>
+            <div class="stat-desc">تقييم المستخدمين</div>
+        </div>
+    </div>
+
+    <section class="section-padding features" id="features">
+        <div class="section-header" data-aos="fade-up">
+            <h2>ليه تختار سكتنا؟</h2>
+            <p>حلولنا مصممة عشان تحل مشاكل الزحمة والمصاريف، بأمان تام.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="icon-wrapper"><i class="fa-solid fa-wallet"></i></div>
+                <h3>أوفر بكتير</h3>
+                <p>نظام مشاركة المشاوير بيخلي التكلفة تتقسم، فبتدفع جزء بسيط مقارنة بالتاكسي العادي.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="icon-wrapper"><i class="fa-solid fa-id-card-clip"></i></div>
+                <h3>أمان 100%</h3>
+                <p>مفيش حد بيركب معاك (سواء سائق أو راكب) غير لما يكون موثق ببطاقة الرقم القومي.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-wrapper"><i class="fa-solid fa-comments"></i></div>
+                <h3>شات فوري</h3>
+                <p>اتفق على مكان المقابلة والتفاصيل بسهولة من خلال الشات المدمج داخل التطبيق.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-wrapper"><i class="fa-solid fa-coins"></i></div>
+                <h3>محفظة ذكية</h3>
+                <p>اشحن رصيدك واستخدمه في مشاويرك، أو اسحب أرباحك لو انت صاحب عربية بسهولة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding how-it-works">
+        <div class="section-header" data-aos="fade-up">
+            <h2>ابدأ مشوارك في ثواني</h2>
+            <p>التطبيق مصمم ليكون سهل وسريع لأي حد.</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-item" data-aos="fade-right" data-aos-delay="100">
+                <div class="step-num">1</div>
+                <h3>حمل التطبيق</h3>
+                <p style="font-size:0.9rem; color:#666;">سجل حسابك برقم موبايلك في دقيقة واحدة.</p>
+            </div>
+            <div class="step-item" data-aos="fade-right" data-aos-delay="200">
+                <div class="step-num">2</div>
+                <h3>اختار وجهتك</h3>
+                <p style="font-size:0.9rem; color:#666;">حدد رايح فين، وشوف السائقين اللي في طريقك.</p>
+            </div>
+            <div class="step-item" data-aos="fade-right" data-aos-delay="300">
+                <div class="step-num">3</div>
+                <h3>احجز وانطلق</h3>
+                <p style="font-size:0.9rem; color:#666;">أكد الحجز واستمتع برحلة مريحة وموفرة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding app-showcase">
+        <div class="section-header">
+            <h2>واجهة سهلة ومريحة</h2>
+            <p>صممنا التطبيق عشان يخدمك، مش عشان يتوهك.</p>
+        </div>
+        
+        <div class="mockup-scroll">
+            <div class="mockup-item">
+                <img src="assets/images/screen1.jpg" style="width:100%;" alt="الشاشة الرئيسية" onerror="this.src='https://via.placeholder.com/220x440/333/fff?text=Home'">
+            </div>
+            <div class="mockup-item">
+                <img src="assets/images/screen2.jpg" style="width:100%;" alt="الخريطة والرحلات" onerror="this.src='https://via.placeholder.com/220x440/333/fff?text=Map'">
+            </div>
+            <div class="mockup-item">
+                <img src="assets/images/screen3.jpg" style="width:100%;" alt="المحادثة" onerror="this.src='https://via.placeholder.com/220x440/333/fff?text=Chat'">
+            </div>
+            <div class="mockup-item">
+                <img src="assets/images/screen4.jpg" style="width:100%;" alt="المحفظة" onerror="this.src='https://via.placeholder.com/220x440/333/fff?text=Wallet'">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding testimonials">
+        <div class="section-header" data-aos="fade-up">
+            <h2>قالوا عن سكتنا</h2>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testi-text">"بجد تطبيق ممتاز، وفرت حوالي 75% من مصاريف المواصلات الشهرية، والناس اللي بركب معاهم محترمين جداً."</p>
+                <div class="user-info">
+                    <div class="user-icon-box"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-details">
+                        <h4>أحمد محمود</h4>
+                        <span>موظف بنك</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="testi-text">"فكرة الأمان دي كانت أهم حاجة عندي، كوني بنت كنت بقلق من النقل التشاركي، بس التوثيق بالبطاقة ومشاركة موقعى طمني جداً."</p>
+                <div class="user-info">
+                    <div class="user-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="user-details">
+                        <h4>سارة علي</h4>
+                        <span>طالبة جامعية</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testi-text">"أنا سائق، التطبيق ده ساعدني أغطي مصاريف البنزين والصيانة وأنا رايح شغلي كل يوم. فكرة عبقرية."</p>
+                <div class="user-info">
+                    <div class="user-icon-box"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="user-details">
+                        <h4>كريم حسن</h4>
+                        <span>مهندس</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="download">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="color:#fff; margin-bottom:15px;">
+                    <i class="fa-solid fa-route" style="color:var(--primary)"></i> سكتنا
+                </div>
+                <p style="color:#777; font-size:0.9rem;">رفيق مشوارك اليومي، للأمان والتوفير عنوان.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/SpiesGame2" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/sikktna/" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@sikktna.com" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>روابط هامة</h3>
+                <ul>
+                    <li><a href="about.html">عن التطبيق</a></li>
+                    <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                    <li><a href="terms.html">شروط الاستخدام</a></li>
+                    <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>حمل التطبيق الآن</h3>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button onclick="downloadAndroid()" class="btn btn-primary" style="width:100%; border-radius:10px;">Android Download</button>
+                    <button onclick="openIosWidget()" class="btn btn-dark" style="width:100%; border-radius:10px; border:1px solid #333;">iOS Download</button>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2025 جميع الحقوق محفوظة لشركة سكتنا للحلول الذكية.</p>
+    </footer>
+
+    <div id="promoWidget" class="scratch-overlay">
+        <div class="scratch-container">
+            <div class="close-widget" onclick="closeWidget()">&times;</div>
+            
+            <div class="widget-header">
+                <h3>🎁 هدية خاصة ليك!</h3>
+                <p>عشان نورتنا، اختار كارت واكشف عن هديتك</p>
+            </div>
+
+            <div class="cards-row">
+                <div class="card-item" onclick="playGame(this)">
+                    <div class="card-cover"><i class="fa-solid fa-gift"></i><span>إخربش</span></div>
+                    <div class="card-content"></div>
+                </div>
+                <div class="card-item" onclick="playGame(this)">
+                    <div class="card-cover"><i class="fa-solid fa-gift"></i><span>إخربش</span></div>
+                    <div class="card-content"></div>
+                </div>
+                <div class="card-item" onclick="playGame(this)">
+                    <div class="card-cover"><i class="fa-solid fa-gift"></i><span>إخربش</span></div>
+                    <div class="card-content"></div>
+                </div>
+            </div>
+
+            <div id="prize-result">
+                <h4 style="color:var(--accent); margin-bottom:10px;">مبروك! كسبت 100 جنيه رصيد 🎉</h4>
+                <p style="font-size:14px; color:#555;">استخدم الكود ده عند التسجيل</p>
+                
+                <div class="promo-display">
+                    <span id="promoText" class="promo-code">SIKKA100</span>
+                    <button class="btn btn-primary btn-sm" onclick="copyCode()" style="padding: 5px 15px; font-size:12px;">نسخ</button>
+                </div>
+
+                <div style="font-size: 13px; color: #e74c3c; font-weight: bold;">
+                    <i class="fa-regular fa-clock"></i> الكود ساري لمدة 24 ساعة فقط
+                </div>
+
+                <button class="btn btn-primary" style="width:100%; margin-top:15px; border-radius:10px;" onclick="closeWidget(); downloadAndroid();">حمل التطبيق واستفيد بالرصيد</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="iosWidget" class="scratch-overlay">
+        <div class="scratch-container">
+            <div class="close-widget" onclick="closeIosWidget()">&times;</div>
+            
+            <i class="fab fa-apple" style="font-size: 50px; color: var(--secondary); margin-bottom: 15px;"></i>
+            
+            <div class="widget-header">
+                <h3>لمستخدمي الآيفون</h3>
+                <p>يمكنك استخدام التطبيق مباشرة من الويب</p>
+            </div>
+            
+            <div class="ios-action-container">
+                <span class="ios-link-text">sikktna.com</span>
+                <a href="https://sikktna.com" class="btn-open-link" target="_blank">
+                    افتح الآن <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8em"></i>
+                </a>
+            </div>
+            
+            <div style="text-align:center; margin-top:20px;">
+                <p style="font-size: 0.9rem; font-weight:bold; color: var(--secondary); margin-bottom:10px;">
+                    أضف الأيقونة للشاشة الرئيسية لسهولة الدخول:
+                </p>
+                <div class="ios-instruction-img">
+                    <img src="assets/images/add-to-home.jpg" 
+                         alt="اضغط Share ثم Add to Home Screen" 
+                         onerror="this.src='https://via.placeholder.com/400x200/eee/999?text=صورة+توضيحية+هنا'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ============================================================
+        // 1. رابط تحميل الأندرويد (عدل الرابط هنا بسهولة)
+        // ============================================================
+        const androidDownloadUrl = "https://play.google.com/store/apps/details?id=com.sikktna.app"; 
+        
+        // ============================================================
+
+        AOS.init({ duration: 800, once: true });
+
+        // --- وظيفة زر الأندرويد ---
+        function downloadAndroid() {
+            window.location.href = androidDownloadUrl;
+        }
+
+        // --- وظائف ويدجت الآيفون (iOS) ---
+        function openIosWidget() {
+            const w = document.getElementById('iosWidget');
+            w.style.display = 'flex';
+            setTimeout(() => w.classList.add('visible'), 10);
+        }
+
+        function closeIosWidget() {
+            const w = document.getElementById('iosWidget');
+            w.classList.remove('visible');
+            setTimeout(() => w.style.display = 'none', 400);
+        }
+
+        // Widget Logic (Scratch Card)
+        const hasPlayed = localStorage.getItem('promo_played_v3');
+        const widget = document.getElementById('promoWidget');
+
+        if (!hasPlayed) {
+            setTimeout(() => {
+                widget.style.display = 'flex';
+                setTimeout(() => widget.classList.add('visible'), 50);
+            }, 4000); 
+        }
+
+        function closeWidget() {
+            widget.classList.remove('visible');
+            setTimeout(() => widget.style.display = 'none', 400);
+        }
+
+        function playGame(selectedCard) {
+            if (document.querySelector('.card-item.revealed')) return;
+
+            setCardData(selectedCard, '100 ج', 'رصيد', true);
+            
+            const allCards = document.querySelectorAll('.card-item');
+            let losers = [{amt:'50ج', lbl:'رصيد'}, {amt:'حظ أوفر', lbl:''}];
+            
+            let l_idx = 0;
+            allCards.forEach(card => {
+                if (card !== selectedCard) {
+                    setCardData(card, losers[l_idx].amt, losers[l_idx].lbl, false);
+                    setTimeout(() => card.classList.add('revealed', 'loser'), 400);
+                    l_idx++;
+                }
+            });
+
+            selectedCard.classList.add('revealed', 'winner');
+            localStorage.setItem('promo_played_v3', 'true');
+
+            setTimeout(() => {
+                document.getElementById('prize-result').style.display = 'block';
+            }, 600);
+        }
+
+        function setCardData(card, amount, label, isWinner) {
+            card.querySelector('.card-content').innerHTML = `
+                <div style="font-size:22px; font-weight:900; color:${isWinner ? '#27ae60' : '#e17055'}">${amount}</div>
+                <div style="font-size:10px; color:#555;">${label}</div>
+            `;
+        }
+
+        function copyCode() {
+            const code = document.getElementById('promoText').innerText;
+            navigator.clipboard.writeText(code);
+            alert('تم نسخ الكود: ' + code);
+        }
+    </script>
+</body>
+</html>
